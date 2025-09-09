@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    let month = 11;
+    let monthName;
+    switch (month) {
+      case 1: monthName = 'January';
+      case 2: monthName = 'February';
+      case 3: monthName = 'March';
+      case 4: monthName = 'April';
+      case 5: monthName = 'May';
+      case 6: monthName = 'June';
+      case 7: monthName = 'July';
+      case 8: monthName = 'August';
+      case 9: monthName = 'September';
+      case 10: monthName = 'October';
+      case 11: monthName = 'November';
+      case 12: monthName = 'December';
+      default: monthName = '';
+    }
+    console.log(monthName); //Invalid month
+    
+    //폴 스루 활용(윤년울 구하는 알고리즘)
+    let year = prompt("년도를 입력하세요","")
+    month = 2;
+    let day = 0;
+
+    switch(month){
+      //month가 1,2,5,7,8,10,12일 경우 days = 31 일 이다
+      case 1: case 3: case 5: case 7: case 8: case 10: case 12: 
+    days= 31;
+  break;
+//month가 4.6.9.11일 경우 days = 30이다
+case 4: case 6: case 9: case 11:
+  days = 30;
+  break;
+  case 2:
+
+days = (year % 4 === 0 && year % 100 !==0) || year % 400 === 0 ? 29 : 28;
+break;
+default:
+  console.log('Invalid month')
+  }
+  console.log(days);
+  </script>
+</body>
+
+</html>

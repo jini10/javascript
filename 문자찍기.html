@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+ 
+</head>
+
+<body>
+  <h1 id="typing"></h1>
+  <script>
+    //7의 배수인 순번의 글자를 *로 표시
+    const tempString = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    //tempString변수에 담겨있는 문자의 갯수 만큼 반복하는 for문
+    for (let i = 0; i < tempString.length; i++) {
+      if (i % 7 == 0) {
+        document.write("*") //*를 출력
+      } else{
+        document.write(tempString[i]);
+      }
+    }
+
+    let x = "Heaven helps those who help themselves"
+
+    let i = 0;
+    //typing요소 선택
+    const typing = document.querySelector("#typing")
+
+    //typeWriter함수생성
+    function typeWriter(){
+      //i변수가 x변수의 글자수 보다 작은 숫자일때 실행
+      if(i < x.length){
+        //typing요소에 x변수의 글자중 순번이 i번째인 글자를 더해서 출력합니다
+      typing.innerHTML += x[i];
+
+      //setTimeout(실행함수, 지연시간) = 해당 지연시간 경과후 콜백함수를 호출
+      setTimeout(typeWriter, 200);
+      }
+    }
+
+    typeWriter();//함수호출
+  </script>
+
+</body>
+
+</html>
